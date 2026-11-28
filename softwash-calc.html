@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onsite Soft Wash &amp; Brick Neutraliser Calculator</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & HIGH-CONTRAST OUTDOOR SLATE THEME
+       ===================================================================== */
+    :root {
+      --bg-page: #0b0f17;
+      --bg-card: #131b29;
+      --bg-panel: #1a2436;
+      --bg-panel-deep: #0d131f;
+      --border-field: #334155;
+      --border-crisp: #475569;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --sky: #38bdf8;
+      --sky-strong: #0ea5e9;
+      --amber: #fbbf24;
+      --amber-strong: #f59e0b;
+      --emerald: #34d399;
+      --rose: #fb7185;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 40px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       STICKY TOP BAR
+       ===================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(19, 27, 41, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border-crisp);
+      padding: 10px 14px;
+    }
+
+    .top-bar-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-pill {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+
+    .nav-pill:active {
+      transform: scale(0.96);
+    }
+
+    .nav-pill-sw {
+      background: rgba(56, 189, 248, 0.16);
+      border: 2px solid var(--sky);
+      color: #bae6fd;
+    }
+
+    .nav-pill-neut {
+      background: rgba(251, 191, 36, 0.16);
+      border: 2px solid var(--amber);
+      color: #fde68a;
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER & CALCULATOR CARDS
+       ===================================================================== */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+      scroll-margin-top: 74px;
+    }
+
+    .card-sw {
+      border: 2px solid var(--sky);
+    }
+
+    .card-neut {
+      border: 2px solid var(--amber);
+    }
+
+    .card-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid rgba(15, 23, 42, 0.45);
+    }
+
+    .card-header-sw {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+    }
+
+    .card-header-neut {
+      background: linear-gradient(135deg, #d97706, #b45309);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .card-badge {
+      background: #0b0f17;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      text-align: right;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .card-badge-sw {
+      color: #7dd3fc;
+    }
+
+    .card-badge-neut {
+      color: #fde68a;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =====================================================================
+       SECTION HEADERS & FIELD LABELS
+       ===================================================================== */
+    .field-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #e2e8f0;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* =====================================================================
+       MODE TOGGLE (3:1 VENTURI DRUM VS SMALL BATCH SPRAYER)
+       ===================================================================== */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-panel-deep);
+      padding: 6px;
+      border-radius: 14px;
+      border: 2px solid var(--border-field);
+    }
+
+    .mode-btn {
+      min-height: 54px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 2px solid var(--border-field);
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .mode-btn:active {
+      transform: scale(0.98);
+    }
+
+    .mode-btn-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .mode-btn-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 2px;
+      opacity: 0.88;
+    }
+
+    .mode-btn.active-sw {
+      background: rgba(56, 189, 248, 0.2);
+      border: 2px solid var(--sky);
+      color: #ffffff;
+    }
+
+    .mode-btn.active-neut {
+      background: rgba(251, 191, 36, 0.2);
+      border: 2px solid var(--amber);
+      color: #ffffff;
+    }
+
+    .mode-note {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg-panel-deep);
+      border: 2px solid var(--border-field);
+      border-left-width: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .mode-note-sw {
+      border-left-color: var(--sky);
+    }
+
+    .mode-note-neut {
+      border-left-color: var(--amber);
+    }
+
+    /* =====================================================================
+       VOLUME PILLS & +/- STEPPER CONTROLS (MIN 48PX TOUCH TARGETS)
+       ===================================================================== */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .vol-pill {
+      min-height: 48px;
+      min-width: 56px;
+      flex: 1 1 auto;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border-crisp);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .vol-pill:active {
+      transform: scale(0.95);
+    }
+
+    .vol-pill.selected-sw {
+      background: rgba(56, 189, 248, 0.24);
+      border: 2px solid var(--sky);
+      color: #e0f2fe;
+    }
+
+    .vol-pill.selected-neut {
+      background: rgba(251, 191, 36, 0.24);
+      border: 2px solid var(--amber);
+      color: #fef3c7;
+    }
+
+    .stepper-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-panel-deep);
+      border: 2px solid var(--border-crisp);
+      border-radius: 14px;
+      padding: 6px;
+    }
+
+    .step-btn {
+      width: 52px;
+      height: 48px;
+      border-radius: 10px;
+      border: 2px solid var(--border-crisp);
+      background: var(--bg-panel);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+      background: #27354f;
+    }
+
+    .step-input-wrap {
+      flex: 1;
+      min-height: 48px;
+      padding: 0 12px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-field);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .step-input {
+      width: 84px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 900;
+      text-align: right;
+      outline: none;
+    }
+
+    .step-unit {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       STRENGTH PRESETS & DYNAMIC SURFACE BANNER
+       ===================================================================== */
+    .strength-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .strength-btn {
+      min-height: 58px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 2px solid var(--border-crisp);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .strength-btn:active {
+      transform: scale(0.97);
+    }
+
+    .strength-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .strength-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .strength-pct {
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-panel-deep);
+      border: 2px solid var(--border-field);
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .strength-btn.active {
+      background: rgba(14, 165, 233, 0.22);
+      border: 2px solid var(--sky);
+    }
+
+    .strength-btn.active .strength-pct {
+      background: var(--sky);
+      border-color: #e0f2fe;
+      color: #0b0f17;
+    }
+
+    .strength-btn.active .strength-sub {
+      color: #bae6fd;
+    }
+
+    .surface-banner {
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 2px solid var(--sky);
+      font-size: 13px;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .surface-kicker {
+      color: var(--sky);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+
+    /* =====================================================================
+       CHLORINE % & SURFACTANT / SOAP CONTROLS
+       ===================================================================== */
+    .options-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-panel-deep);
+      border: 2px solid var(--border-crisp);
+    }
+
+    .option-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .choice-btn {
+      min-height: 48px;
+      flex: 1;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 2px solid var(--border-crisp);
+      background: var(--bg-panel);
+      color: #f1f5f9;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.96);
+    }
+
+    .choice-btn.active-sky {
+      background: var(--sky);
+      border: 2px solid #e0f2fe;
+      color: #0b0f17;
+    }
+
+    .choice-btn.active-soap {
+      background: var(--emerald);
+      border: 2px solid #d1fae5;
+      color: #0b0f17;
+    }
+
+    .pct-input-box {
+      min-height: 48px;
+      width: 82px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-crisp);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .pct-input-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      text-align: right;
+      outline: none;
+    }
+
+    .pct-input-box span {
+      margin-left: 3px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       VENTURI CEILING / CAP WARNING BANNER
+       ===================================================================== */
+    .alert-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.16);
+      border: 2px solid var(--rose);
+      color: #ffe4e6;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .alert-banner.visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       OUTPUT TILES & STATUS STRIPS
+       ===================================================================== */
+    .results-box {
+      background: var(--bg-panel-deep);
+      border: 2px solid var(--border-crisp);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .results-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border-field);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .results-tag-sky {
+      color: var(--sky);
+    }
+
+    .results-tag-amber {
+      color: var(--amber);
+    }
+
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .out-tile {
+      background: var(--bg-card);
+      border: 2px solid var(--border-crisp);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .out-tile.wide {
+      grid-column: span 2;
+    }
+
+    .out-tile-sh {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.18), rgba(19, 27, 41, 0.98));
+    }
+
+    .out-tile-soap {
+      border-color: var(--emerald);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(19, 27, 41, 0.98));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .out-tile-bicarb {
+      border-color: var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18), rgba(19, 27, 41, 0.98));
+    }
+
+    .out-kicker {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .out-kicker-sh {
+      color: #7dd3fc;
+    }
+
+    .out-kicker-soap {
+      color: #6ee7b7;
+    }
+
+    .out-kicker-bicarb {
+      color: #fde68a;
+    }
+
+    .out-value {
+      margin-top: 3px;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .out-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-panel);
+      border: 2px solid var(--border-crisp);
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .status-accent-sky {
+      color: var(--sky);
+    }
+
+    .status-accent-amber {
+      color: var(--amber);
+    }
+
+    .field-tip {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 2px solid var(--amber);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div>
+        <div class="brand-title">AU Field Wash Calculator</div>
+        <div class="brand-sub">Offline Soft Wash &amp; Brick Neutraliser</div>
+      </div>
+      <nav class="nav-pills" aria-label="Jump to calculator">
+        <a href="#soft-wash-card" class="nav-pill nav-pill-sw">Soft Wash</a>
+        <a href="#neutraliser-card" class="nav-pill nav-pill-neut">Neutraliser</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===================================================================
+         CARD 1: SOFT WASH MIX (POOL CHLORINE / SH + SURFACTANT)
+         =================================================================== -->
+    <section id="soft-wash-card" class="calc-card card-sw" aria-labelledby="sw-heading">
+      <div class="card-header card-header-sw">
+        <div>
+          <h1 id="sw-heading" class="card-title">Soft Wash Mix</h1>
+          <p class="card-subtitle">Pool chlorine (SH) + Morning Fresh / bleach-safe soap</p>
+        </div>
+        <div id="sw-badge" class="card-badge card-badge-sw">
+          3:1 VENTURI<br />20L DRUM
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- 1. Application Mode Toggle -->
+        <div>
+          <div class="field-header">
+            <span class="field-label">1. Application Setup</span>
+            <span id="sw-dilution-tag" class="field-hint">4x dilution at gun</span>
+          </div>
+          <div class="mode-grid" role="group" aria-label="Soft wash application mode">
+            <button type="button" id="sw-mode-venturi" class="mode-btn active-sw" onclick="setSwMode('venturi')">
+              <span class="mode-btn-title">3:1 Venturi (Drum)</span>
+              <span class="mode-btn-sub">4x dilution • 20L default</span>
+            </button>
+            <button type="button" id="sw-mode-sprayer" class="mode-btn" onclick="setSwMode('sprayer')">
+              <span class="mode-btn-title">Small Batch (Sprayer)</span>
+              <span class="mode-btn-sub">Direct 1x • 0.5L–12L</span>
+            </button>
+          </div>
+          <div id="sw-mode-note" class="mode-note mode-note-sw">
+            Downstream 3:1 injector pulls 1 part drum mix + 3 parts water (4x dilution hitting the surface).
+          </div>
+        </div>
+
+        <!-- 2. Volume Selector (Pills + 0.5L Stepper) -->
+        <div>
+          <div class="field-header">
+            <span id="sw-vol-label" class="field-label">2. Drum Mix Volume</span>
+            <span id="sw-vol-hint" class="field-hint">Standard 20L drum</span>
+          </div>
+          <div id="sw-vol-pills" class="pill-row" role="group" aria-label="Soft wash quick volumes"></div>
+          <div class="stepper-box">
+            <button type="button" class="step-btn" aria-label="Decrease soft wash volume by 0.5 litres" onclick="stepSwVolume(-0.5)">−</button>
+            <div class="step-input-wrap">
+              <input type="number" id="sw-vol-input" class="step-input" value="20" min="0.5" max="200" step="0.5" oninput="onSwVolumeInput(this.value)" />
+              <span class="step-unit">Litres</span>
+            </div>
+            <button type="button" class="step-btn" aria-label="Increase soft wash volume by 0.5 litres" onclick="stepSwVolume(0.5)">+</button>
+          </div>
+        </div>
+
+        <!-- 3. Strength Presets + Dynamic Surface Guide Banner -->
+        <div>
+          <div class="field-header">
+            <span class="field-label">3. Surface Strength</span>
+            <span class="field-hint">Active SH % hitting surface</span>
+          </div>
+          <div class="strength-grid" role="group" aria-label="Soft wash strength presets">
+            <button type="button" id="tier-light" class="strength-btn" onclick="setSwTier('light')">
+              <div>
+                <span class="strength-name">Light</span>
+                <span class="strength-sub">Delicate / timber</span>
+              </div>
+              <span class="strength-pct">0.8%</span>
+            </button>
+
+            <button type="button" id="tier-medium" class="strength-btn active" onclick="setSwTier('medium')">
+              <div>
+                <span class="strength-name">Medium</span>
+                <span class="strength-sub">Walls &amp; Colorbond</span>
+              </div>
+              <span class="strength-pct">1.5%</span>
+            </button>
+
+            <button type="button" id="tier-strong" class="strength-btn" onclick="setSwTier('strong')">
+              <div>
+                <span class="strength-name">Strong</span>
+                <span class="strength-sub">Paths &amp; algae</span>
+              </div>
+              <span class="strength-pct">2.5%</span>
+            </button>
+
+            <button type="button" id="tier-very-strong" class="strength-btn" onclick="setSwTier('very-strong')">
+              <div>
+                <span class="strength-name">Very Strong</span>
+                <span class="strength-sub">Roofs &amp; lichen</span>
+              </div>
+              <span id="tier-vs-pct" class="strength-pct">3.1%</span>
+            </button>
+          </div>
+
+          <div id="sw-surface-banner" class="surface-banner" aria-live="polite">
+            <span class="surface-kicker">Best for:</span>
+            <span id="sw-surface-text">Standard house wash, brick walls, Colorbond cladding &amp; roofs.</span>
+          </div>
+        </div>
+
+        <!-- 4. Pool Chlorine % & Surfactant / Soap Dosing -->
+        <div class="options-box">
+          <div>
+            <div class="field-header">
+              <span class="field-label">Pool Chlorine Strength (SH %)</span>
+              <span class="field-hint">15L pool drums (~12.5% default)</span>
+            </div>
+            <div class="option-row">
+              <button type="button" id="sh-pill-10" class="choice-btn" onclick="setChlorinePct(10)">10%</button>
+              <button type="button" id="sh-pill-12.5" class="choice-btn active-sky" onclick="setChlorinePct(12.5)">12.5%</button>
+              <button type="button" id="sh-pill-13" class="choice-btn" onclick="setChlorinePct(13)">13%</button>
+              <div class="pct-input-box">
+                <input type="number" id="sh-pct-input" value="12.5" min="1" max="25" step="0.5" aria-label="Custom pool chlorine percentage" oninput="onChlorinePctInput(this.value)" />
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-header">
+              <span class="field-label">Surfactant / Soap (Morning Fresh)</span>
+              <span class="field-hint">Bleach-safe cling rate</span>
+            </div>
+            <div class="option-row" role="group" aria-label="Surfactant dosing rate">
+              <button type="button" id="soap-pill-2.5" class="choice-btn" onclick="setSoapRate(2.5)">Light (2.5 mL/L)</button>
+              <button type="button" id="soap-pill-4" class="choice-btn active-soap" onclick="setSoapRate(4)">Standard (4 mL/L)</button>
+              <button type="button" id="soap-pill-5" class="choice-btn" onclick="setSoapRate(5)">Heavy (5 mL/L)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venturi Ceiling Alert -->
+        <div id="sw-alert" class="alert-banner" role="status" aria-live="polite"></div>
+
+        <!-- Soft Wash Mix Output -->
+        <div class="results-box">
+          <div class="results-head">
+            <span>Soft Wash Mix Breakdown</span>
+            <span id="sw-surface-result-tag" class="results-tag-sky">Hitting surface at 1.5% SH</span>
+          </div>
+
+          <div class="tiles-grid">
+            <div class="out-tile out-tile-sh">
+              <div class="out-kicker out-kicker-sh">Pool Chlorine</div>
+              <div id="res-sh-amount" class="out-value">9.60 L</div>
+              <div id="res-sh-note" class="out-sub">From 12.5% pool drum</div>
+            </div>
+
+            <div class="out-tile">
+              <div class="out-kicker">Fresh Water</div>
+              <div id="res-water-amount" class="out-value">10.40 L</div>
+              <div id="res-water-note" class="out-sub">Makes 20L total mix</div>
+            </div>
+
+            <div class="out-tile wide out-tile-soap">
+              <div>
+                <div class="out-kicker out-kicker-soap">Surfactant / Soap (Morning Fresh)</div>
+                <div id="res-soap-note" class="out-sub">4 mL/L dosing • Ammonia-free / bleach-safe</div>
+              </div>
+              <div id="res-soap-amount" class="out-value">80 mL</div>
+            </div>
+          </div>
+
+          <div class="status-strip">
+            <span id="sw-status-left">Sprays ~80L out of gun</span>
+            <span id="sw-status-right" class="status-accent-sky">Drum: 6% SH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CARD 2: BRICK NEUTRALISER (100G BICARB SODA PER 5L)
+         =================================================================== -->
+    <section id="neutraliser-card" class="calc-card card-neut" aria-labelledby="neut-heading">
+      <div class="card-header card-header-neut">
+        <div>
+          <h2 id="neut-heading" class="card-title">Brick Neutraliser</h2>
+          <p class="card-subtitle">Locked ratio: 100g bicarb soda per 5L on brick</p>
+        </div>
+        <div id="neut-badge" class="card-badge card-badge-neut">
+          3:1 VENTURI<br />20L DRUM
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- 1. Application Mode Toggle -->
+        <div>
+          <div class="field-header">
+            <span class="field-label">1. Application Setup</span>
+            <span id="neut-ratio-tag" class="field-hint">80g/L drum (4x concentrate)</span>
+          </div>
+          <div class="mode-grid" role="group" aria-label="Brick neutraliser application mode">
+            <button type="button" id="neut-mode-venturi" class="mode-btn active-neut" onclick="setNeutMode('venturi')">
+              <span class="mode-btn-title">3:1 Venturi (Drum)</span>
+              <span class="mode-btn-sub">4x concentrate • 20L default</span>
+            </button>
+            <button type="button" id="neut-mode-sprayer" class="mode-btn" onclick="setNeutMode('sprayer')">
+              <span class="mode-btn-title">Small Batch (Sprayer)</span>
+              <span class="mode-btn-sub">Direct 1x • 0.5L–12L</span>
+            </button>
+          </div>
+          <div id="neut-mode-note" class="mode-note mode-note-neut">
+            4x drum mix (80g bicarb per L) so 3:1 venturi dilution hits brickwork at 100g bicarb per 5L.
+          </div>
+        </div>
+
+        <!-- 2. Volume Selector (Pills + 0.5L Stepper) -->
+        <div>
+          <div class="field-header">
+            <span id="neut-vol-label" class="field-label">2. Drum Water Volume</span>
+            <span id="neut-vol-hint" class="field-hint">Standard 20L drum</span>
+          </div>
+          <div id="neut-vol-pills" class="pill-row" role="group" aria-label="Neutraliser quick volumes"></div>
+          <div class="stepper-box">
+            <button type="button" class="step-btn" aria-label="Decrease neutraliser volume by 0.5 litres" onclick="stepNeutVolume(-0.5)">−</button>
+            <div class="step-input-wrap">
+              <input type="number" id="neut-vol-input" class="step-input" value="20" min="0.5" max="200" step="0.5" oninput="onNeutVolumeInput(this.value)" />
+              <span class="step-unit">Litres</span>
+            </div>
+            <button type="button" class="step-btn" aria-label="Increase neutraliser volume by 0.5 litres" onclick="stepNeutVolume(0.5)">+</button>
+          </div>
+        </div>
+
+        <!-- Neutraliser Output -->
+        <div class="results-box">
+          <div class="results-head">
+            <span>Brick Neutraliser Breakdown</span>
+            <span class="results-tag-amber">100g / 5L working rate</span>
+          </div>
+
+          <div class="tiles-grid">
+            <div class="out-tile out-tile-bicarb">
+              <div class="out-kicker out-kicker-bicarb">Bicarb Soda</div>
+              <div id="res-bicarb-amount" class="out-value">1,600 g</div>
+              <div id="res-bicarb-note" class="out-sub">1.60 kg Sodium Bicarbonate</div>
+            </div>
+
+            <div class="out-tile">
+              <div class="out-kicker">Water Volume</div>
+              <div id="res-neut-water-amount" class="out-value">20 L</div>
+              <div id="res-neut-water-note" class="out-sub">80 g/L in 20L drum</div>
+            </div>
+          </div>
+
+          <div class="status-strip">
+            <span id="neut-spray-output">Sprays 80L at 100g/5L strength</span>
+            <span class="status-accent-amber">100g / 5L</span>
+          </div>
+
+          <div id="neut-dissolve-tip" class="field-tip">
+            <strong>Dissolve tip:</strong> Dissolve bicarb completely in warm water first so undissolved powder does not clog your 3:1 venturi barb or sprayer tip.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       STATE & CONSTANTS
+       ===================================================================== */
+    const STRENGTH_TIERS = {
+      light: {
+        id: 'light',
+        label: 'Light',
+        targetPct: 0.8,
+        surfaceDesc: 'Painted weatherboard, vinyl cladding, delicate render, timber decks/fences, gutters.'
+      },
+      medium: {
+        id: 'medium',
+        label: 'Medium',
+        targetPct: 1.5,
+        surfaceDesc: 'Standard house wash, brick walls, Colorbond cladding/roofs.'
+      },
+      strong: {
+        id: 'strong',
+        label: 'Strong',
+        targetPct: 2.5,
+        surfaceDesc: 'Heavy green/black algae, concrete paths, driveways, pavers.'
+      },
+      'very-strong': {
+        id: 'very-strong',
+        label: 'Very Strong',
+        targetPct: 3.1,
+        surfaceDesc: 'Concrete/terracotta roof tiles, heavy lichen, stubborn black moss.'
+      }
+    };
+
+    const DRUM_VOL_PILLS = [10, 15, 20, 25];
+    const SPRAYER_VOL_PILLS = [0.5, 1, 2, 5, 8, 10, 12];
+    const SPRAYER_MIN_L = 0.5;
+    const SPRAYER_MAX_L = 12;
+
+    const appState = {
+      sw: {
+        mode: 'venturi',     // 'venturi' (4x dilution) | 'sprayer' (1x direct)
+        volume: 20,          // Litres in drum or sprayer
+        tier: 'medium',      // 'light' | 'medium' | 'strong' | 'very-strong'
+        chlorinePct: 12.5,   // Pool chlorine SH %
+        soapRate: 4          // mL surfactant per Litre of mix volume
+      },
+      neut: {
+        mode: 'venturi',     // 'venturi' (4x concentrate) | 'sprayer' (1x direct)
+        volume: 20           // Litres of water
+      }
+    };
+
+    /* =====================================================================
+       FORMATTING & VALIDATION HELPERS
+       ===================================================================== */
+    function formatVolume(litres) {
+      if (litres <= 0.0005) return '0 L';
+      if (litres < 1) {
+        return Math.round(litres * 1000) + ' mL';
+      }
+      return litres.toFixed(2).replace(/\.00$/, '') + ' L';
+    }
+
+    function formatCompactLitres(litres) {
+      if (litres < 1) {
+        return Math.round(litres * 1000) + 'mL';
+      }
+      return Number(litres.toFixed(2)) + 'L';
+    }
+
+    function clampVolume(value, mode) {
+      const parsed = Number(value);
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        return mode === 'sprayer' ? SPRAYER_MIN_L : 1;
+      }
+      if (mode === 'sprayer') {
+        return Math.max(SPRAYER_MIN_L, Math.min(SPRAYER_MAX_L, parsed));
+      }
+      return Math.max(0.5, Math.min(200, parsed));
+    }
+
+    /* =====================================================================
+       CARD 1: SOFT WASH MIX HANDLERS & RENDER
+       ===================================================================== */
+    function setSwMode(mode) {
+      appState.sw.mode = mode;
+      appState.sw.volume = mode === 'venturi' ? 20 : 2;
+      document.getElementById('sw-vol-input').value = appState.sw.volume;
+      renderSoftWash();
+    }
+
+    function setSwVolume(vol) {
+      const clamped = clampVolume(vol, appState.sw.mode);
+      appState.sw.volume = clamped;
+      document.getElementById('sw-vol-input').value = clamped;
+      renderSoftWash();
+    }
+
+    function stepSwVolume(delta) {
+      const next = Math.round((appState.sw.volume + delta) * 10) / 10;
+      setSwVolume(next);
+    }
+
+    function onSwVolumeInput(raw) {
+      if (raw === '' || raw === '.') return;
+      const parsed = parseFloat(raw);
+      if (Number.isFinite(parsed) && parsed > 0) {
+        appState.sw.volume = clampVolume(parsed, appState.sw.mode);
+        renderSoftWash(true);
+      }
+    }
+
+    function setSwTier(tierKey) {
+      if (!STRENGTH_TIERS[tierKey]) return;
+      appState.sw.tier = tierKey;
+      renderSoftWash();
+    }
+
+    function setChlorinePct(pct) {
+      appState.sw.chlorinePct = pct;
+      document.getElementById('sh-pct-input').value = pct;
+      renderSoftWash();
+    }
+
+    function onChlorinePctInput(raw) {
+      if (raw === '' || raw === '.') return;
+      const parsed = parseFloat(raw);
+      if (Number.isFinite(parsed) && parsed > 0 && parsed <= 30) {
+        appState.sw.chlorinePct = parsed;
+        renderSoftWash(true);
+      }
+    }
+
+    function setSoapRate(rate) {
+      appState.sw.soapRate = rate;
+      renderSoftWash();
+    }
+
+    function renderSoftWash(skipInputSync = false) {
+      const { mode, volume, tier, chlorinePct, soapRate } = appState.sw;
+      const isVenturi = mode === 'venturi';
+      const dilution = isVenturi ? 4 : 1; // 3:1 venturi = 3 water + 1 chem = 4 parts
+      const activeTier = STRENGTH_TIERS[tier];
+
+      // Mode buttons & notes
+      document.getElementById('sw-mode-venturi').className = 'mode-btn' + (isVenturi ? ' active-sw' : '');
+      document.getElementById('sw-mode-sprayer').className = 'mode-btn' + (!isVenturi ? ' active-sw' : '');
+      document.getElementById('sw-dilution-tag').textContent = isVenturi ? '4x dilution at gun' : '1x direct spray';
+      document.getElementById('sw-mode-note').textContent = isVenturi
+        ? 'Downstream 3:1 injector pulls 1 part drum mix + 3 parts water (4x dilution hitting the surface).'
+        : 'Direct garden sprayer batch (1x, 0.5L–12L spot test/batch) — exact % hitting the surface.';
+
+      document.getElementById('sw-badge').innerHTML = isVenturi
+        ? `3:1 VENTURI<br>${formatCompactLitres(volume)} DRUM`
+        : `SPRAYER 1x<br>${formatCompactLitres(volume)} BATCH`;
+
+      // Volume controls & 0.5L–12L sprayer bounds
+      const volInput = document.getElementById('sw-vol-input');
+      if (isVenturi) {
+        volInput.min = '0.5';
+        volInput.max = '200';
+        document.getElementById('sw-vol-label').textContent = '2. Drum Mix Volume';
+        document.getElementById('sw-vol-hint').textContent = 'Standard 20L drum';
+      } else {
+        volInput.min = String(SPRAYER_MIN_L);
+        volInput.max = String(SPRAYER_MAX_L);
+        document.getElementById('sw-vol-label').textContent = '2. Sprayer Batch Volume (0.5L–12L)';
+        document.getElementById('sw-vol-hint').textContent = '500 mL spot test up to 12L';
+      }
+
+      const pills = isVenturi ? DRUM_VOL_PILLS : SPRAYER_VOL_PILLS;
+      document.getElementById('sw-vol-pills').innerHTML = pills.map(p => {
+        const isSelected = Math.abs(volume - p) < 0.01 ? ' selected-sw' : '';
+        const text = p < 1 ? '0.5L' : `${p}L`;
+        return `<button type="button" class="vol-pill${isSelected}" onclick="setSwVolume(${p})">${text}</button>`;
+      }).join('');
+
+      if (!skipInputSync) {
+        volInput.value = volume;
+      }
+
+      // Strength buttons & dynamic surface description banner
+      const maxVenturiSurfacePct = chlorinePct / 4;
+      const veryStrongTarget = isVenturi
+        ? Math.min(3.1, Number(maxVenturiSurfacePct.toFixed(2)))
+        : 3.1;
+
+      document.getElementById('tier-vs-pct').textContent = `${veryStrongTarget}%`;
+
+      Object.keys(STRENGTH_TIERS).forEach(key => {
+        const btn = document.getElementById(`tier-${key}`);
+        btn.className = 'strength-btn' + (key === tier ? ' active' : '');
+      });
+
+      document.getElementById('sw-surface-text').textContent = activeTier.surfaceDesc;
+
+      // Chlorine % & Surfactant active states
+      [10, 12.5, 13].forEach(preset => {
+        const pill = document.getElementById(`sh-pill-${preset}`);
+        const matches = Math.abs(chlorinePct - preset) < 0.01;
+        pill.className = 'choice-btn' + (matches ? ' active-sky' : '');
+      });
+      if (!skipInputSync) {
+        document.getElementById('sh-pct-input').value = chlorinePct;
+      }
+
+      [2.5, 4, 5].forEach(rate => {
+        const pill = document.getElementById(`soap-pill-${rate}`);
+        const matches = Math.abs(soapRate - rate) < 0.01;
+        pill.className = 'choice-btn' + (matches ? ' active-soap' : '');
+      });
+
+      // Target surface SH % and required container SH %
+      const desiredSurfacePct = tier === 'very-strong' ? veryStrongTarget : activeTier.targetPct;
+      const rawContainerPct = desiredSurfacePct * dilution;
+      const isCapped = rawContainerPct > chlorinePct;
+      const actualContainerPct = isCapped ? chlorinePct : rawContainerPct;
+      const actualSurfacePct = actualContainerPct / dilution;
+
+      const shFraction = chlorinePct > 0 ? Math.min(1, actualContainerPct / chlorinePct) : 0;
+      const shLitres = volume * shFraction;
+      const waterLitres = Math.max(0, volume - shLitres);
+
+      // Alert banner when 3:1 venturi hits chlorine ceiling
+      const alertEl = document.getElementById('sw-alert');
+      if (isCapped && isVenturi) {
+        alertEl.textContent =
+          `3:1 venturi with ${chlorinePct}% chlorine maxes out at ${maxVenturiSurfacePct.toFixed(2)}% on the surface. Using straight ${chlorinePct}% chlorine in the drum.`;
+        alertEl.className = 'alert-banner visible';
+      } else if (isCapped) {
+        alertEl.textContent =
+          `Requested ${desiredSurfacePct}% exceeds ${chlorinePct}% chlorine strength. Capped at straight ${chlorinePct}% chlorine.`;
+        alertEl.className = 'alert-banner visible';
+      } else {
+        alertEl.className = 'alert-banner';
+      }
+
+      // Surfactant dosing in mL
+      const rawSoapMl = volume * soapRate;
+      const soapMl = rawSoapMl < 10
+        ? Math.round(rawSoapMl * 10) / 10
+        : Math.round(rawSoapMl);
+
+      // Render outputs
+      document.getElementById('sw-surface-result-tag').textContent =
+        `Hitting surface at ${actualSurfacePct.toFixed(2).replace(/\.00$/, '')}% SH`;
+
+      document.getElementById('res-sh-amount').textContent = formatVolume(shLitres);
+      document.getElementById('res-sh-note').textContent = waterLitres <= 0.0005
+        ? `Straight ${chlorinePct}% (no dilution)`
+        : `From ${chlorinePct}% pool drum`;
+
+      document.getElementById('res-water-amount').textContent = formatVolume(waterLitres);
+      document.getElementById('res-water-note').textContent = `Makes ${formatCompactLitres(volume)} total mix`;
+
+      document.getElementById('res-soap-amount').textContent = `${soapMl} mL`;
+      document.getElementById('res-soap-note').textContent =
+        `${soapRate} mL/L in ${isVenturi ? 'drum' : 'sprayer'} • Ammonia-free / bleach-safe`;
+
+      const sprayedVolume = volume * dilution;
+      document.getElementById('sw-status-left').textContent = isVenturi
+        ? `Sprays ~${formatCompactLitres(sprayedVolume)} out of gun`
+        : `Direct batch (${formatCompactLitres(volume)})`;
+
+      document.getElementById('sw-status-right').textContent =
+        `${isVenturi ? 'Drum' : 'Batch'}: ${actualContainerPct.toFixed(1).replace(/\.0$/, '')}% SH`;
+    }
+
+    /* =====================================================================
+       CARD 2: BRICK NEUTRALISER HANDLERS & RENDER (100G BICARB PER 5L)
+       ===================================================================== */
+    function setNeutMode(mode) {
+      appState.neut.mode = mode;
+      appState.neut.volume = mode === 'venturi' ? 20 : 1;
+      document.getElementById('neut-vol-input').value = appState.neut.volume;
+      renderNeutraliser();
+    }
+
+    function setNeutVolume(vol) {
+      const clamped = clampVolume(vol, appState.neut.mode);
+      appState.neut.volume = clamped;
+      document.getElementById('neut-vol-input').value = clamped;
+      renderNeutraliser();
+    }
+
+    function stepNeutVolume(delta) {
+      const next = Math.round((appState.neut.volume + delta) * 10) / 10;
+      setNeutVolume(next);
+    }
+
+    function onNeutVolumeInput(raw) {
+      if (raw === '' || raw === '.') return;
+      const parsed = parseFloat(raw);
+      if (Number.isFinite(parsed) && parsed > 0) {
+        appState.neut.volume = clampVolume(parsed, appState.neut.mode);
+        renderNeutraliser(true);
+      }
+    }
+
+    function renderNeutraliser(skipInputSync = false) {
+      const { mode, volume } = appState.neut;
+      const isVenturi = mode === 'venturi';
+      const multiplier = isVenturi ? 4 : 1; // 100g per 5L = 20g/L working -> 80g/L in 3:1 drum
+
+      document.getElementById('neut-mode-venturi').className = 'mode-btn' + (isVenturi ? ' active-neut' : '');
+      document.getElementById('neut-mode-sprayer').className = 'mode-btn' + (!isVenturi ? ' active-neut' : '');
+
+      const gramsPerLitre = 20 * multiplier;
+      document.getElementById('neut-ratio-tag').textContent = isVenturi
+        ? `${gramsPerLitre}g/L drum (4x concentrate)`
+        : `${gramsPerLitre}g/L direct (100g / 5L)`;
+
+      document.getElementById('neut-mode-note').textContent = isVenturi
+        ? '4x drum mix (80g bicarb per L) so 3:1 venturi dilution hits brickwork at 100g bicarb per 5L.'
+        : 'Direct sprayer mix (20g bicarb per L, 0.5L–12L spot test/batch) — exact 100g per 5L ratio on brick.';
+
+      document.getElementById('neut-badge').innerHTML = isVenturi
+        ? `3:1 VENTURI<br>${formatCompactLitres(volume)} DRUM`
+        : `SPRAYER 1x<br>${formatCompactLitres(volume)} BATCH`;
+
+      const neutInput = document.getElementById('neut-vol-input');
+      if (isVenturi) {
+        neutInput.min = '0.5';
+        neutInput.max = '200';
+        document.getElementById('neut-vol-label').textContent = '2. Drum Water Volume';
+        document.getElementById('neut-vol-hint').textContent = 'Standard 20L drum';
+      } else {
+        neutInput.min = String(SPRAYER_MIN_L);
+        neutInput.max = String(SPRAYER_MAX_L);
+        document.getElementById('neut-vol-label').textContent = '2. Sprayer Water Volume (0.5L–12L)';
+        document.getElementById('neut-vol-hint').textContent = '500 mL spot test up to 12L';
+      }
+
+      const pills = isVenturi ? DRUM_VOL_PILLS : SPRAYER_VOL_PILLS;
+      document.getElementById('neut-vol-pills').innerHTML = pills.map(p => {
+        const isSelected = Math.abs(volume - p) < 0.01 ? ' selected-neut' : '';
+        const text = p < 1 ? '0.5L' : `${p}L`;
+        return `<button type="button" class="vol-pill${isSelected}" onclick="setNeutVolume(${p})">${text}</button>`;
+      }).join('');
+
+      if (!skipInputSync) {
+        neutInput.value = volume;
+      }
+
+      const totalGrams = Math.round(volume * gramsPerLitre);
+      const totalKg = (totalGrams / 1000).toFixed(2);
+      const totalSprayedLitres = volume * multiplier;
+
+      document.getElementById('res-bicarb-amount').textContent =
+        totalGrams.toLocaleString('en-AU') + ' g';
+
+      document.getElementById('res-bicarb-note').textContent = totalGrams >= 1000
+        ? `${totalKg} kg Sodium Bicarbonate`
+        : `${gramsPerLitre} g per Litre of water`;
+
+      document.getElementById('res-neut-water-amount').textContent = formatVolume(volume);
+      document.getElementById('res-neut-water-note').textContent =
+        `${gramsPerLitre} g/L in ${isVenturi ? 'drum' : 'sprayer'}`;
+
+      document.getElementById('neut-spray-output').textContent =
+        `Sprays ${formatCompactLitres(totalSprayedLitres)} at 100g/5L strength`;
+
+      document.getElementById('neut-dissolve-tip').innerHTML = isVenturi
+        ? `<strong>Dissolve tip:</strong> Dissolve ${totalGrams.toLocaleString('en-AU')} g of bicarb in warm water first until clear before filling the drum so undissolved powder does not clog your 3:1 venturi barb.`
+        : `<strong>Dissolve tip:</strong> Dissolve ${totalGrams.toLocaleString('en-AU')} g of bicarb in warm water until clear before pressurising your ${formatCompactLitres(volume)} spot-test sprayer so the nozzle stays clear.`;
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSoftWash();
+      renderNeutraliser();
+    });
+  </script>
+</body>
+</html>
